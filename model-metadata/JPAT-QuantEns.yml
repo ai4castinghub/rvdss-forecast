@@ -1,0 +1,21 @@
+team_name: "JPAT"
+team_abbr: "JPAT"
+model_name: "LightGBM and neural-network quantile ensemble"
+model_abbr: "QuantEns"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Juhong Park",
+    "affiliation": "Massachusetts Institute of Technology",
+    "email": "juhongp@mit.edu",
+    "orcid": "0000-0002-7554-0891"
+  }
+]
+website_url: "https://github.com/JuhongPark"
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "RVDSS weekly percent positivity for COVID-19, influenza and RSV from the hub's current and archived seasons, plus issue-dated counts from its respiratory detections files."
+methods: "LightGBM and quantile neural-network predictions are averaged on the log-positivity scale and recalibrated by horizon. Recent laboratory testing volume is used to adjust quantiles near zero."
+methods_long: "The ensemble is refit weekly on historical and current RVDSS data. Separate models at each of four horizons predict changes in log1p(percent positive), pooling observations across viruses and locations. Features include recent local and national trajectories, historical volatility, season timing and last year's change over the same weeks. Each horizon uses one LightGBM model per quantile and a feed-forward quantile neural network with three hidden layers, dropout and non-crossing outputs. The models receive equal weight. Horizon-specific shifts learned from historical out-of-sample forecasts recalibrate each quantile before converting predictions back to percentages. For low-volume series, the model estimates testing volume as the rounded median of at least two positive weekly test counts from the latest four reported weeks. When this estimate is at most 100 and the latest week has tests, any quantile that rounds to zero positive tests at that volume is halved. The modeling code was developed with AI assistance."
+ensemble_of_models: true
+ensemble_of_hub_models: false
