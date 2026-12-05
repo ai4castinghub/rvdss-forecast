@@ -1,1 +1,20 @@
-
+team_name: "DLSPH"
+team_abbr: "DLSPH"
+model_name: "fluforecaster"
+model_abbr: "fluforecaster"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Kevin Brown",
+    "affiliation": "Dalla Lana School of Public Health",
+    "email": "kevin.brown@oahpp.ca"
+  }
+]
+website_url: ""
+license: "CC-BY-4.0"
+designated_model: true
+methods: "Bayesian SIR"
+data_inputs: "Postive and Negative Tests, by age group, Ontario"
+methods_long: "This is an age stratified SIR model."
+ensemble_of_models: False
+ensemble_of_hub_models: False
