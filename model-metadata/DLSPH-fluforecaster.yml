@@ -1,0 +1,19 @@
+team_name: "DLSPH"
+team_abbr: "DLSPH"
+model_name: "fluforecaster"
+model_abbr: "fluforecaster"
+model_contributors: [
+  {
+    "name": "Kevin Brown",
+    "affiliation": "Dalla Lana School of Public Health",
+    "email": "kevin.brown@oahpp.ca"
+  }
+]
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "Weekly positive and total laboratory tests by age group, Ontario."
+methods: "Bayesian age-stratified SIR model fitted to weekly test positivity in Ontario."
+methods_long: "A Bayesian age-stratified SIR model fitted to weekly respiratory virus test positivity in Ontario. Quantiles come from posterior predictive draws."
+ensemble_of_models: false
+ensemble_of_hub_models: false
+model_version: "1.0"
