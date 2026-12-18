@@ -15,7 +15,7 @@ For each reference Saturday, the script requires observations for the preceding 
 
 These Monday-generated hub forecasts are retrospective backfills, **not on-time team submissions**. The script skips Hubverse's submission-time check for these hub-owned files; team pull requests still have the Saturday 11:30 p.m. `America/Toronto` cutoff. Historical backfills use the currently available revised truth data, not an archived Friday vintage, so they should not be interpreted as strictly real-time forecasts.
 
-The Monday job concatenates data, generates the four hub models, refreshes model data, runs `all_hub_ensemble.R` for both ensembles, then refreshes model data again. Use `--models-only` to skip truth concatenation.
+The Monday job concatenates data, generates the four hub models, refreshes model data, runs `all_hub_ensemble.R` for both ensembles, then refreshes model data again. The concatenated model output retains forecasts from every season in `model-output/`, without a reference-date cutoff. Use `--models-only` to skip truth concatenation.
 
 `Simple_Ens` replaces `Ensemble_v1` from November 14, 2026, preserving historical outputs. It averages available quantiles per task from `auxiliary-data/concatenated_model_output.csv`, excluding hub Flatline, Quantile_Baseline, both GPT_4o IDs, Team_Ens, Ensemble_v1, Weighted_Ensemble, and itself.
 

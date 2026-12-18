@@ -49,7 +49,7 @@ if (length(args) == 0L) {
   write_csv(final_data, "auxiliary-data/concatenated_rvdss_data.csv")
 }
 
-# model output directory and reference date used for filtering
+# model output directory
 model_output_dir <- "model-output"
 
 # helper to process individual model files
@@ -88,12 +88,9 @@ process_model_dir <- function(model_dir) {
 model_dirs <- list.dirs(model_output_dir, full.names = TRUE, recursive = FALSE)
 all_model_data <- bind_rows(lapply(model_dirs, process_model_dir))
 
-# clean values and filter by cutoff date
-cutoff_date <- as_date("2026-10-24")
-
+# Clean values while retaining forecasts from every season.
 all_model_data <- all_model_data %>%
-  mutate(value = if_else(value < 0, 0, round(value, 2))) %>%
-  filter(reference_date >= cutoff_date)
+  mutate(value = if_else(value < 0, 0, round(value, 2)))
 
 # write concatenated model output
 write_csv(all_model_data, "auxiliary-data/concatenated_model_output.csv")
