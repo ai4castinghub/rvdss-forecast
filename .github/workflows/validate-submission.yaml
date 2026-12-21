@@ -35,6 +35,9 @@ jobs:
         uses: hubverse-org/hubverse-actions/validate-submission@v2
         with:
           summary: true
+          # hubData requires zoltr, which is unavailable in the package repositories.
+          extra_packages: |
+            reichlab/zoltr@v1.0.2
           # The separate deadline check uses the PR event time.
           skip_submit_window_check: true
 
