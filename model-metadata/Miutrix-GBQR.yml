@@ -1,0 +1,20 @@
+team_name: "Miutrix"
+team_abbr: "Miutrix"
+model_name: "GBQR"
+model_abbr: "GBQR"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Ruoyan Hu",
+    "affiliation": "University of British Columbia",
+    "email": "huruoyan20031116@outlook.com"
+  }
+]
+website_url: "https://github.com/RYMIU/rvdss-forecast"
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "RVDSS percent positive for influenza, SARS-CoV-2 and RSV (national, regional, provincial and territorial), as provided in the hub's target data and target-data archive (2012-13 season onward). No other data."
+methods: "LightGBM quantile regression pooled over the three viruses and 17 locations (UMass Flusion GBQR design), on a square-root scale, predicting 1-4 week changes; bagged."
+methods_long: "Gradient-boosted quantile regression (LightGBM, one model per quantile level) following the UMass Flusion GBQR design (reichlab/idmodels), adapted to percent positive. Percentages are square-root transformed, then scaled by each series' 95th percentile and centered (per virus and location). The models predict the change of this value from the newest data week (reference date - 7) to 1-4 weeks ahead (horizons 0-3), pooled over all three viruses, all 17 locations and all past seasons (flu and RSV from 2012-13, SARS-CoV-2 from 2022-23), so locations share information through pooled training. Features: current level, lags, trailing Taylor-polynomial level / slope / curvature fits, rolling means, a recent noise level (median absolute weekly change, large for small-sample territories), the same features for Canada and for the location's surveillance region (spatial borrowing; no explicit spatial correlation model), season week, weeks to Christmas, virus and geography type. Uncertainty: quantiles come directly from the quantile models, bagged over 10 random subsets of virus-location-seasons and combined by the median, sorted, back-transformed and clipped to [0, 100]. If the newest week is missing for a series (e.g. holiday weeks), the same models forecast from its newest available week with correspondingly longer leads. Fallback if the model fails: flat line (median = newest value; quantiles from pooled historical changes on the square-root scale). Only data available at forecast time are used; backtests use the hub's weekly data versions."
+ensemble_of_models: false
+ensemble_of_hub_models: false
